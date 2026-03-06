@@ -1,0 +1,24 @@
+RewriteEngine On
+
+# Prevent directory listing
+Options -Indexes
+
+# Protect config files
+<FilesMatch "\.(sql|env|ini|log)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Protect config directory
+<IfModule mod_rewrite.c>
+    RewriteRule ^config/ - [F,L]
+</IfModule>
+
+# Default charset
+AddDefaultCharset UTF-8
+
+# PHP settings
+<IfModule mod_php.c>
+    php_value session.cookie_httponly 1
+    php_value session.use_strict_mode 1
+</IfModule>
